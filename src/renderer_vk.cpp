@@ -1718,7 +1718,10 @@ VK_IMPORT_INSTANCE
 					&& customBorderColorFeatures.customBorderColors
 					;
 
-				m_timerQuerySupport = m_deviceProperties.limits.timestampComputeAndGraphics;
+				m_timerQuerySupport = true
+					&& !BX_ENABLED(BX_PLATFORM_ANDROID)
+					&& m_deviceProperties.limits.timestampComputeAndGraphics
+					;
 
 				const bool indirectDrawSupport = true
 					&& m_deviceFeatures.multiDrawIndirect
